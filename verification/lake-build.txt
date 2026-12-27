@@ -1,0 +1,4 @@
+lake build
+Build completed successfully (5771 jobs).
+lake --no-cache build --no-ansi --wfail
+Build completed successfully (5771 jobs).
