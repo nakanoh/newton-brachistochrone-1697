@@ -1,0 +1,28 @@
++ lake build --no-ansi -q
++ lake build --no-ansi -q PaperLib.Meta.Linters
++ lake exe runLinter --no-build Papers.newton_brachistochrone_1697
+[runLinter] dispatching 9 module(s) across 5 shard(s) (maxPerProc=2, jobs=1, threads/job=3)
+[runLinter] completed 1/5 shard(s) (2/9 module(s)) in 2.56s
+[Papers.newton_brachistochrone_1697.Angle, Papers.newton_brachistochrone_1697.Comparison] Axiom audit: 56 declarations checked; axioms used: [propext, Classical.choice, Quot.sound]
+-- Linting passed for Papers.newton_brachistochrone_1697.Angle, Papers.newton_brachistochrone_1697.Comparison.
+[runLinter] completed 2/5 shard(s) (4/9 module(s)) in 5.04s
+[Papers.newton_brachistochrone_1697.Cycloid, Papers.newton_brachistochrone_1697.Main] Axiom audit: 43 declarations checked; axioms used: [propext, Classical.choice, Quot.sound]
+-- Linting passed for Papers.newton_brachistochrone_1697.Cycloid, Papers.newton_brachistochrone_1697.Main.
+[runLinter] completed 3/5 shard(s) (6/9 module(s)) in 7.61s
+[Papers.newton_brachistochrone_1697.Motion, Papers.newton_brachistochrone_1697.PowerSums] Axiom audit: 27 declarations checked; axioms used: [propext, Classical.choice, Quot.sound]
+-- Linting passed for Papers.newton_brachistochrone_1697.Motion, Papers.newton_brachistochrone_1697.PowerSums.
+[runLinter] completed 4/5 shard(s) (8/9 module(s)) in 9.51s
+[Papers.newton_brachistochrone_1697.Radial, Papers.newton_brachistochrone_1697.Rigidity] Axiom audit: 30 declarations checked; axioms used: [propext, Classical.choice, Quot.sound]
+-- Linting passed for Papers.newton_brachistochrone_1697.Radial, Papers.newton_brachistochrone_1697.Rigidity.
+[runLinter] completed 5/5 shard(s) (9/9 module(s)) in 11.78s
+[Papers.newton_brachistochrone_1697.Vertical] Axiom audit: 12 declarations checked; axioms used: [propext, Classical.choice, Quot.sound]
+-- Linting passed for Papers.newton_brachistochrone_1697.Vertical.
+-- Linting passed for Papers.newton_brachistochrone_1697.
++ lake exe module-system Papers.newton_brachistochrone_1697
+module-system: all 9 module(s) under [Papers.newton_brachistochrone_1697] opt into the module system.
++ lake exe axioms --root Papers
+[axioms] discover: 9 root module(s) in 1ms
+[axioms] audit single: 9 root(s) (4636 loaded, 168 decl(s)) in 4.56s (import=882ms, dups=64ms, audit=3.61s)
+duplicate-declarations: checked 9 local modules and 4627 dependency modules; no duplicate declarations.
+axioms: audited 168 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).
+axioms-used: ["propext","Classical.choice","Quot.sound"]
