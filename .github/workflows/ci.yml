@@ -1,0 +1,54 @@
+name: Newton 1697
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PAPER: 1697/journals/newton-brachistochrone-1697
+  LEAN_NUM_THREADS: '2'
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check stored evidence
+        run: python3 scripts/audit.py --verify-log
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh |
+            sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned packages and load prebuilt caches
+        run: |
+          set -euo pipefail
+          cd "$PAPER"
+          lake resolve-deps
+          if ! python3 .lake/packages/PaperLib/scripts/lake_cache.py --root . --cache-dir "$RUNNER_TEMP/lake-cache-store"; then
+            echo "::warning::Using the Mathlib cache for the imported modules"
+            mapfile -t targets < "$GITHUB_WORKSPACE/scripts/mathlib-targets.txt"
+            lake exe mathlib/cache get --repo=leanprover-community/mathlib4 "${targets[@]}"
+          fi
+      - name: Check paper layout and metadata
+        run: |
+          python3 "$PAPER/.lake/packages/PaperLib/scripts/period_ci.py" check-static --paper-dir "$PAPER"
+      - name: Build and check every named declaration
+        run: |
+          python3 scripts/audit.py
+          python3 scripts/audit.py --verify-log
+          git diff --exit-code -- audit_log.txt
+      - name: Run Formal Papers linters and axiom gate
+        run: |
+          python3 "$PAPER/.lake/packages/PaperLib/scripts/period_ci.py" audit --paper-dir "$PAPER"
+      - name: Replay all paper modules in the Lean kernel
+        run: |
+          cd "$PAPER"
+          LEAN_NUM_THREADS=1 lake env leanchecker -v Papers.newton_brachistochrone_1697
