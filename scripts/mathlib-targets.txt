@@ -1,0 +1,17 @@
+Mathlib.Analysis.Calculus.Deriv.Inv
+Mathlib.Analysis.Calculus.Deriv.MeanValue
+Mathlib.Analysis.Calculus.Deriv.Pow
+Mathlib.Analysis.Complex.Circle
+Mathlib.Analysis.Real.Sqrt
+Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+Mathlib.Tactic.FieldSimp
+Mathlib.Tactic.FunProp
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.LinearCombination
+Mathlib.Tactic.Positivity
+Mathlib.Tactic.Ring
+Mathlib.Topology.Order.IntermediateValue
