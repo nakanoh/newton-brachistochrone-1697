@@ -1,0 +1,10 @@
+replaying Papers.newton_brachistochrone_1697.Comparison
+replaying Papers.newton_brachistochrone_1697.Vertical
+replaying Papers.newton_brachistochrone_1697.Rigidity
+replaying Papers.newton_brachistochrone_1697.Motion
+replaying Papers.newton_brachistochrone_1697.Radial
+replaying Papers.newton_brachistochrone_1697.PowerSums
+replaying Papers.newton_brachistochrone_1697.Main
+replaying Papers.newton_brachistochrone_1697.Cycloid
+replaying Papers.newton_brachistochrone_1697.Angle
+leanchecker exit 0
