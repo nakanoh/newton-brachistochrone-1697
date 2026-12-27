@@ -1,0 +1,23 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Direct elaboration of authored modules in an empty output tree with dependencies from Lake
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/Motion.olean Papers/newton_brachistochrone_1697/Motion.lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/Angle.olean Papers/newton_brachistochrone_1697/Angle.lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/PowerSums.olean Papers/newton_brachistochrone_1697/PowerSums.lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/Cycloid.olean Papers/newton_brachistochrone_1697/Cycloid.lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/Comparison.olean Papers/newton_brachistochrone_1697/Comparison.lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/Vertical.olean Papers/newton_brachistochrone_1697/Vertical.lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/Radial.olean Papers/newton_brachistochrone_1697/Radial.lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/Rigidity.olean Papers/newton_brachistochrone_1697/Rigidity.lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true -o <fresh>/Papers/newton_brachistochrone_1697/Main.olean Papers/newton_brachistochrone_1697/Main.lean
+PASS all nine source modules re-elaborated
+LEAN_NUM_THREADS=1 leanchecker -v Papers.newton_brachistochrone_1697
+replaying Papers.newton_brachistochrone_1697.Comparison
+replaying Papers.newton_brachistochrone_1697.Vertical
+replaying Papers.newton_brachistochrone_1697.Rigidity
+replaying Papers.newton_brachistochrone_1697.Motion
+replaying Papers.newton_brachistochrone_1697.Radial
+replaying Papers.newton_brachistochrone_1697.PowerSums
+replaying Papers.newton_brachistochrone_1697.Main
+replaying Papers.newton_brachistochrone_1697.Cycloid
+replaying Papers.newton_brachistochrone_1697.Angle
+leanchecker exit 0
