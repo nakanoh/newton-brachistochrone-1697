@@ -1,0 +1,485 @@
+Newton 1697 | Lean declaration audit
+Scope: authored paper modules only
+SHA256 lean-toolchain 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e
+SHA256 lakefile.toml 9deb801912f20bcb395618b47baf88d90bf08256d612bbc2d473f109e827ea54
+SHA256 lake-manifest.json d0c68d56845dd0df09dbf89bab0ecee20c25d42a2d1c4ae25e723b20b722a92e
+SHA256 formalization.yaml e596692091bfd85f0ba183bf112bc37e4b5de55b5c95cef40bb5694a7a6e3d6d
+MODULE Papers.newton_brachistochrone_1697.Angle lines=203 forbidden=0 sha256=dc899b2ade5565e3dd724a39115171d2ee8eb934c8ff474006f48dc73f7ad0e5
+MODULE Papers.newton_brachistochrone_1697.Comparison lines=173 forbidden=0 sha256=303fe5e1ffc7ec64cfb3fdbb55799511be33b88ad297af4756612e7a049afe08
+MODULE Papers.newton_brachistochrone_1697.Cycloid lines=101 forbidden=0 sha256=87c884b5a45830feab96cd7e56b46b33f0b0dd98505adc247197359bee971181
+MODULE Papers.newton_brachistochrone_1697.Main lines=149 forbidden=0 sha256=31b60af96d067a1082e687683cc2dca3a5dfb3bec14e51cc63e0621925bfd6bd
+MODULE Papers.newton_brachistochrone_1697.Motion lines=54 forbidden=0 sha256=242148f92c1c0663572643d6b21b5e1120fd3397b20431f6a3f6e0ac19becbb8
+MODULE Papers.newton_brachistochrone_1697.PowerSums lines=125 forbidden=0 sha256=34a4794e5e112fb2abcfa13606d0ffb257c9099ace40272eec75b00536b6cf12
+MODULE Papers.newton_brachistochrone_1697.Radial lines=248 forbidden=0 sha256=574beabd5ab73cdb395cd3d02b3815c78a115f51b1eeff59a7c2b6ba32e969c7
+MODULE Papers.newton_brachistochrone_1697.Rigidity lines=123 forbidden=0 sha256=add01d5e5f70034e68dbcb7ef9264934f363f94faf6bce11448327acb46354c0
+MODULE Papers.newton_brachistochrone_1697.Vertical lines=149 forbidden=0 sha256=bc5e5afb44d7586746705845b02896d060b5792a7372c9152ccebc9785da59fb
+TOTAL modules=9 lines=1325 declarations=92 proofs=78 main_results=36
+Forbidden tokens (including comments and strings): sorry=0 admit=0 native_decide=0 unsafe=0 axiom=0 sorryAx=0
+Permitted axioms: propext, Classical.choice, Quot.sound
+Toolchain: leanprover/lean4:v4.37.0
+lake build: PASS (exit 0)
+lake env lean --stdin --json: PASS (exit 0)
+
+BEGIN def Papers.newton_brachistochrone_1697.angleResidual (Papers/newton_brachistochrone_1697/Angle.lean:39)
+#check @Papers.newton_brachistochrone_1697.angleResidual  [OK]
+#print axioms Papers.newton_brachistochrone_1697.angleResidual
+'Papers.newton_brachistochrone_1697.angleResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.angleSlope (Papers/newton_brachistochrone_1697/Angle.lean:43)
+#check @Papers.newton_brachistochrone_1697.angleSlope  [OK]
+#print axioms Papers.newton_brachistochrone_1697.angleSlope
+'Papers.newton_brachistochrone_1697.angleSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.hasDerivAt_angleResidual (Papers/newton_brachistochrone_1697/Angle.lean:45)
+#check @Papers.newton_brachistochrone_1697.hasDerivAt_angleResidual  [OK]
+#print axioms Papers.newton_brachistochrone_1697.hasDerivAt_angleResidual
+'Papers.newton_brachistochrone_1697.hasDerivAt_angleResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.angleSlope_cut (Papers/newton_brachistochrone_1697/Angle.lean:55)
+#check @Papers.newton_brachistochrone_1697.angleSlope_cut  [OK]
+#print axioms Papers.newton_brachistochrone_1697.angleSlope_cut
+'Papers.newton_brachistochrone_1697.angleSlope_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.existsUnique_angle (Papers/newton_brachistochrone_1697/Angle.lean:84)
+#check @Papers.newton_brachistochrone_1697.existsUnique_angle  [OK]
+#print axioms Papers.newton_brachistochrone_1697.existsUnique_angle
+'Papers.newton_brachistochrone_1697.existsUnique_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.cycloidPoint (Papers/newton_brachistochrone_1697/Angle.lean:118)
+#check @Papers.newton_brachistochrone_1697.cycloidPoint  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloidPoint
+'Papers.newton_brachistochrone_1697.cycloidPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.cycloidPoint_doubleAngle (Papers/newton_brachistochrone_1697/Angle.lean:121)
+#check @Papers.newton_brachistochrone_1697.cycloidPoint_doubleAngle  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloidPoint_doubleAngle
+'Papers.newton_brachistochrone_1697.cycloidPoint_doubleAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.radius_hits_target (Papers/newton_brachistochrone_1697/Angle.lean:127)
+#check @Papers.newton_brachistochrone_1697.radius_hits_target  [OK]
+#print axioms Papers.newton_brachistochrone_1697.radius_hits_target
+'Papers.newton_brachistochrone_1697.radius_hits_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.newton_similarity (Papers/newton_brachistochrone_1697/Angle.lean:139)
+#check @Papers.newton_brachistochrone_1697.newton_similarity  [OK]
+#print axioms Papers.newton_brachistochrone_1697.newton_similarity
+'Papers.newton_brachistochrone_1697.newton_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.newton_parameters (Papers/newton_brachistochrone_1697/Angle.lean:172)
+#check @Papers.newton_brachistochrone_1697.newton_parameters  [OK]
+#print axioms Papers.newton_brachistochrone_1697.newton_parameters
+'Papers.newton_brachistochrone_1697.newton_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.exists_parameters (Papers/newton_brachistochrone_1697/Angle.lean:195)
+#check @Papers.newton_brachistochrone_1697.exists_parameters  [OK]
+#print axioms Papers.newton_brachistochrone_1697.exists_parameters
+'Papers.newton_brachistochrone_1697.exists_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.comparison (Papers/newton_brachistochrone_1697/Comparison.lean:32)
+#check @Papers.newton_brachistochrone_1697.comparison  [OK]
+#print axioms Papers.newton_brachistochrone_1697.comparison
+'Papers.newton_brachistochrone_1697.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.shift_angle (Papers/newton_brachistochrone_1697/Comparison.lean:36)
+#check @Papers.newton_brachistochrone_1697.shift_angle  [OK]
+#print axioms Papers.newton_brachistochrone_1697.shift_angle
+'Papers.newton_brachistochrone_1697.shift_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.hasDerivAt_shiftCot (Papers/newton_brachistochrone_1697/Comparison.lean:43)
+#check @Papers.newton_brachistochrone_1697.hasDerivAt_shiftCot  [OK]
+#print axioms Papers.newton_brachistochrone_1697.hasDerivAt_shiftCot
+'Papers.newton_brachistochrone_1697.hasDerivAt_shiftCot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.squares_identity (Papers/newton_brachistochrone_1697/Comparison.lean:52)
+#check @Papers.newton_brachistochrone_1697.squares_identity  [OK]
+#print axioms Papers.newton_brachistochrone_1697.squares_identity
+'Papers.newton_brachistochrone_1697.squares_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.comparison_identity (Papers/newton_brachistochrone_1697/Comparison.lean:64)
+#check @Papers.newton_brachistochrone_1697.comparison_identity  [OK]
+#print axioms Papers.newton_brachistochrone_1697.comparison_identity
+'Papers.newton_brachistochrone_1697.comparison_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.comparison_ac (Papers/newton_brachistochrone_1697/Comparison.lean:79)
+#check @Papers.newton_brachistochrone_1697.comparison_ac  [OK]
+#print axioms Papers.newton_brachistochrone_1697.comparison_ac
+'Papers.newton_brachistochrone_1697.comparison_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.Motion.ae_comparison_identity (Papers/newton_brachistochrone_1697/Comparison.lean:91)
+#check @Papers.newton_brachistochrone_1697.Motion.ae_comparison_identity  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.ae_comparison_identity
+'Papers.newton_brachistochrone_1697.Motion.ae_comparison_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.Motion.comparison_le (Papers/newton_brachistochrone_1697/Comparison.lean:111)
+#check @Papers.newton_brachistochrone_1697.Motion.comparison_le  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.comparison_le
+'Papers.newton_brachistochrone_1697.Motion.comparison_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.Motion.comparison_end (Papers/newton_brachistochrone_1697/Comparison.lean:132)
+#check @Papers.newton_brachistochrone_1697.Motion.comparison_end  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.comparison_end
+'Papers.newton_brachistochrone_1697.Motion.comparison_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.Motion.time_lower_bound (Papers/newton_brachistochrone_1697/Comparison.lean:144)
+#check @Papers.newton_brachistochrone_1697.Motion.time_lower_bound  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.time_lower_bound
+'Papers.newton_brachistochrone_1697.Motion.time_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.Motion.level_lower_bound (Papers/newton_brachistochrone_1697/Comparison.lean:162)
+#check @Papers.newton_brachistochrone_1697.Motion.level_lower_bound  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.level_lower_bound
+'Papers.newton_brachistochrone_1697.Motion.level_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.cycloidX (Papers/newton_brachistochrone_1697/Cycloid.lean:30)
+#check @Papers.newton_brachistochrone_1697.cycloidX  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloidX
+'Papers.newton_brachistochrone_1697.cycloidX' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.cycloidY (Papers/newton_brachistochrone_1697/Cycloid.lean:34)
+#check @Papers.newton_brachistochrone_1697.cycloidY  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloidY
+'Papers.newton_brachistochrone_1697.cycloidY' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.hasDerivAt_cycloidX (Papers/newton_brachistochrone_1697/Cycloid.lean:37)
+#check @Papers.newton_brachistochrone_1697.hasDerivAt_cycloidX  [OK]
+#print axioms Papers.newton_brachistochrone_1697.hasDerivAt_cycloidX
+'Papers.newton_brachistochrone_1697.hasDerivAt_cycloidX' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.hasDerivAt_cycloidY (Papers/newton_brachistochrone_1697/Cycloid.lean:49)
+#check @Papers.newton_brachistochrone_1697.hasDerivAt_cycloidY  [OK]
+#print axioms Papers.newton_brachistochrone_1697.hasDerivAt_cycloidY
+'Papers.newton_brachistochrone_1697.hasDerivAt_cycloidY' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.cycloid_at_rest (Papers/newton_brachistochrone_1697/Cycloid.lean:57)
+#check @Papers.newton_brachistochrone_1697.cycloid_at_rest  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloid_at_rest
+'Papers.newton_brachistochrone_1697.cycloid_at_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.cycloid_energy (Papers/newton_brachistochrone_1697/Cycloid.lean:63)
+#check @Papers.newton_brachistochrone_1697.cycloid_energy  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloid_energy
+'Papers.newton_brachistochrone_1697.cycloid_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.cycloid_ac (Papers/newton_brachistochrone_1697/Cycloid.lean:69)
+#check @Papers.newton_brachistochrone_1697.cycloid_ac  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloid_ac
+'Papers.newton_brachistochrone_1697.cycloid_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.cycloid_endpoint (Papers/newton_brachistochrone_1697/Cycloid.lean:77)
+#check @Papers.newton_brachistochrone_1697.cycloid_endpoint  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloid_endpoint
+'Papers.newton_brachistochrone_1697.cycloid_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.cycloidMotion (Papers/newton_brachistochrone_1697/Cycloid.lean:84)
+#check @Papers.newton_brachistochrone_1697.cycloidMotion  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloidMotion
+'Papers.newton_brachistochrone_1697.cycloidMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.Fastest (Papers/newton_brachistochrone_1697/Main.lean:34)
+#check @Papers.newton_brachistochrone_1697.Fastest  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Fastest
+'Papers.newton_brachistochrone_1697.Fastest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.UniqueFastest (Papers/newton_brachistochrone_1697/Main.lean:38)
+#check @Papers.newton_brachistochrone_1697.UniqueFastest  [OK]
+#print axioms Papers.newton_brachistochrone_1697.UniqueFastest
+'Papers.newton_brachistochrone_1697.UniqueFastest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.cycloid_optimal (Papers/newton_brachistochrone_1697/Main.lean:43)
+#check @Papers.newton_brachistochrone_1697.cycloid_optimal  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cycloid_optimal
+'Papers.newton_brachistochrone_1697.cycloid_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.problemI (Papers/newton_brachistochrone_1697/Main.lean:54)
+#check @Papers.newton_brachistochrone_1697.problemI  [OK]
+#print axioms Papers.newton_brachistochrone_1697.problemI
+'Papers.newton_brachistochrone_1697.problemI' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.Fastest.reflect (Papers/newton_brachistochrone_1697/Main.lean:70)
+#check @Papers.newton_brachistochrone_1697.Fastest.reflect  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Fastest.reflect
+'Papers.newton_brachistochrone_1697.Fastest.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.UniqueFastest.reflect (Papers/newton_brachistochrone_1697/Main.lean:78)
+#check @Papers.newton_brachistochrone_1697.UniqueFastest.reflect  [OK]
+#print axioms Papers.newton_brachistochrone_1697.UniqueFastest.reflect
+'Papers.newton_brachistochrone_1697.UniqueFastest.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.problemI_left (Papers/newton_brachistochrone_1697/Main.lean:88)
+#check @Papers.newton_brachistochrone_1697.problemI_left  [OK]
+#print axioms Papers.newton_brachistochrone_1697.problemI_left
+'Papers.newton_brachistochrone_1697.problemI_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.level_optimal (Papers/newton_brachistochrone_1697/Main.lean:97)
+#check @Papers.newton_brachistochrone_1697.level_optimal  [OK]
+#print axioms Papers.newton_brachistochrone_1697.level_optimal
+'Papers.newton_brachistochrone_1697.level_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.origin_optimal (Papers/newton_brachistochrone_1697/Main.lean:119)
+#check @Papers.newton_brachistochrone_1697.origin_optimal  [OK]
+#print axioms Papers.newton_brachistochrone_1697.origin_optimal
+'Papers.newton_brachistochrone_1697.origin_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.has_fastest_iff (Papers/newton_brachistochrone_1697/Main.lean:123)
+#check @Papers.newton_brachistochrone_1697.has_fastest_iff  [OK]
+#print axioms Papers.newton_brachistochrone_1697.has_fastest_iff
+'Papers.newton_brachistochrone_1697.has_fastest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN structure Papers.newton_brachistochrone_1697.Motion (Papers/newton_brachistochrone_1697/Motion.lean:34)
+#check @Papers.newton_brachistochrone_1697.Motion  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion
+'Papers.newton_brachistochrone_1697.Motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.ac_nonincreasing (Papers/newton_brachistochrone_1697/Motion.lean:47)
+#check @Papers.newton_brachistochrone_1697.ac_nonincreasing  [OK]
+#print axioms Papers.newton_brachistochrone_1697.ac_nonincreasing
+'Papers.newton_brachistochrone_1697.ac_nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.newton_power_sum (Papers/newton_brachistochrone_1697/PowerSums.lean:32)
+#check @Papers.newton_brachistochrone_1697.newton_power_sum  [OK]
+#print axioms Papers.newton_brachistochrone_1697.newton_power_sum
+'Papers.newton_brachistochrone_1697.newton_power_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.quadratic_factor (Papers/newton_brachistochrone_1697/PowerSums.lean:46)
+#check @Papers.newton_brachistochrone_1697.quadratic_factor  [OK]
+#print axioms Papers.newton_brachistochrone_1697.quadratic_factor
+'Papers.newton_brachistochrone_1697.quadratic_factor' depends on axioms: [propext, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.quadratic_root_iff (Papers/newton_brachistochrone_1697/PowerSums.lean:51)
+#check @Papers.newton_brachistochrone_1697.quadratic_root_iff  [OK]
+#print axioms Papers.newton_brachistochrone_1697.quadratic_root_iff
+'Papers.newton_brachistochrone_1697.quadratic_root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.quadratic_roots (Papers/newton_brachistochrone_1697/PowerSums.lean:56)
+#check @Papers.newton_brachistochrone_1697.quadratic_roots  [OK]
+#print axioms Papers.newton_brachistochrone_1697.quadratic_roots
+'Papers.newton_brachistochrone_1697.quadratic_roots' depends on axioms: [propext, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.quadratic_recurrence (Papers/newton_brachistochrone_1697/PowerSums.lean:62)
+#check @Papers.newton_brachistochrone_1697.quadratic_recurrence  [OK]
+#print axioms Papers.newton_brachistochrone_1697.quadratic_recurrence
+'Papers.newton_brachistochrone_1697.quadratic_recurrence' depends on axioms: [propext]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.quadratic_power_sums (Papers/newton_brachistochrone_1697/PowerSums.lean:70)
+#check @Papers.newton_brachistochrone_1697.quadratic_power_sums  [OK]
+#print axioms Papers.newton_brachistochrone_1697.quadratic_power_sums
+'Papers.newton_brachistochrone_1697.quadratic_power_sums' depends on axioms: [propext, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.quadratic_cubic_constant_iff (Papers/newton_brachistochrone_1697/PowerSums.lean:81)
+#check @Papers.newton_brachistochrone_1697.quadratic_cubic_constant_iff  [OK]
+#print axioms Papers.newton_brachistochrone_1697.quadratic_cubic_constant_iff
+'Papers.newton_brachistochrone_1697.quadratic_cubic_constant_iff' depends on axioms: [propext, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.cubic_factor (Papers/newton_brachistochrone_1697/PowerSums.lean:92)
+#check @Papers.newton_brachistochrone_1697.cubic_factor  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cubic_factor
+'Papers.newton_brachistochrone_1697.cubic_factor' depends on axioms: [propext, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.cubic_root_iff (Papers/newton_brachistochrone_1697/PowerSums.lean:99)
+#check @Papers.newton_brachistochrone_1697.cubic_root_iff  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cubic_root_iff
+'Papers.newton_brachistochrone_1697.cubic_root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.cubic_recurrence (Papers/newton_brachistochrone_1697/PowerSums.lean:105)
+#check @Papers.newton_brachistochrone_1697.cubic_recurrence  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cubic_recurrence
+'Papers.newton_brachistochrone_1697.cubic_recurrence' depends on axioms: [propext, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.cubic_power_sums (Papers/newton_brachistochrone_1697/PowerSums.lean:115)
+#check @Papers.newton_brachistochrone_1697.cubic_power_sums  [OK]
+#print axioms Papers.newton_brachistochrone_1697.cubic_power_sums
+'Papers.newton_brachistochrone_1697.cubic_power_sums' depends on axioms: [propext, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.radialPoint (Papers/newton_brachistochrone_1697/Radial.lean:34)
+#check @Papers.newton_brachistochrone_1697.radialPoint  [OK]
+#print axioms Papers.newton_brachistochrone_1697.radialPoint
+'Papers.newton_brachistochrone_1697.radialPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.PositiveRadial (Papers/newton_brachistochrone_1697/Radial.lean:37)
+#check @Papers.newton_brachistochrone_1697.PositiveRadial  [OK]
+#print axioms Papers.newton_brachistochrone_1697.PositiveRadial
+'Papers.newton_brachistochrone_1697.PositiveRadial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.line_norm (Papers/newton_brachistochrone_1697/Radial.lean:42)
+#check @Papers.newton_brachistochrone_1697.line_norm  [OK]
+#print axioms Papers.newton_brachistochrone_1697.line_norm
+'Papers.newton_brachistochrone_1697.line_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.PositiveRadial.norm_point (Papers/newton_brachistochrone_1697/Radial.lean:46)
+#check @Papers.newton_brachistochrone_1697.PositiveRadial.norm_point  [OK]
+#print axioms Papers.newton_brachistochrone_1697.PositiveRadial.norm_point
+'Papers.newton_brachistochrone_1697.PositiveRadial.norm_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.PositiveRadial.closedEmbedding (Papers/newton_brachistochrone_1697/Radial.lean:52)
+#check @Papers.newton_brachistochrone_1697.PositiveRadial.closedEmbedding  [OK]
+#print axioms Papers.newton_brachistochrone_1697.PositiveRadial.closedEmbedding
+'Papers.newton_brachistochrone_1697.PositiveRadial.closedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.PositiveRadial.intersections (Papers/newton_brachistochrone_1697/Radial.lean:65)
+#check @Papers.newton_brachistochrone_1697.PositiveRadial.intersections  [OK]
+#print axioms Papers.newton_brachistochrone_1697.PositiveRadial.intersections
+'Papers.newton_brachistochrone_1697.PositiveRadial.intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.PositiveRadial.secant (Papers/newton_brachistochrone_1697/Radial.lean:90)
+#check @Papers.newton_brachistochrone_1697.PositiveRadial.secant  [OK]
+#print axioms Papers.newton_brachistochrone_1697.PositiveRadial.secant
+'Papers.newton_brachistochrone_1697.PositiveRadial.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.projectedRadius (Papers/newton_brachistochrone_1697/Radial.lean:105)
+#check @Papers.newton_brachistochrone_1697.projectedRadius  [OK]
+#print axioms Papers.newton_brachistochrone_1697.projectedRadius
+'Papers.newton_brachistochrone_1697.projectedRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.projection_pos (Papers/newton_brachistochrone_1697/Radial.lean:111)
+#check @Papers.newton_brachistochrone_1697.projection_pos  [OK]
+#print axioms Papers.newton_brachistochrone_1697.projection_pos
+'Papers.newton_brachistochrone_1697.projection_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.projectedRadius_positive (Papers/newton_brachistochrone_1697/Radial.lean:118)
+#check @Papers.newton_brachistochrone_1697.projectedRadius_positive  [OK]
+#print axioms Papers.newton_brachistochrone_1697.projectedRadius_positive
+'Papers.newton_brachistochrone_1697.projectedRadius_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.projectedRadius_pow (Papers/newton_brachistochrone_1697/Radial.lean:127)
+#check @Papers.newton_brachistochrone_1697.projectedRadius_pow  [OK]
+#print axioms Papers.newton_brachistochrone_1697.projectedRadius_pow
+'Papers.newton_brachistochrone_1697.projectedRadius_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.projectedRadius_asymmetric (Papers/newton_brachistochrone_1697/Radial.lean:132)
+#check @Papers.newton_brachistochrone_1697.projectedRadius_asymmetric  [OK]
+#print axioms Papers.newton_brachistochrone_1697.projectedRadius_asymmetric
+'Papers.newton_brachistochrone_1697.projectedRadius_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.projectedRadius_complement (Papers/newton_brachistochrone_1697/Radial.lean:142)
+#check @Papers.newton_brachistochrone_1697.projectedRadius_complement  [OK]
+#print axioms Papers.newton_brachistochrone_1697.projectedRadius_complement
+'Papers.newton_brachistochrone_1697.projectedRadius_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.even_directed_curve (Papers/newton_brachistochrone_1697/Radial.lean:150)
+#check @Papers.newton_brachistochrone_1697.even_directed_curve  [OK]
+#print axioms Papers.newton_brachistochrone_1697.even_directed_curve
+'Papers.newton_brachistochrone_1697.even_directed_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.unsigned_curve (Papers/newton_brachistochrone_1697/Radial.lean:159)
+#check @Papers.newton_brachistochrone_1697.unsigned_curve  [OK]
+#print axioms Papers.newton_brachistochrone_1697.unsigned_curve
+'Papers.newton_brachistochrone_1697.unsigned_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.odd_constant_zero (Papers/newton_brachistochrone_1697/Radial.lean:169)
+#check @Papers.newton_brachistochrone_1697.odd_constant_zero  [OK]
+#print axioms Papers.newton_brachistochrone_1697.odd_constant_zero
+'Papers.newton_brachistochrone_1697.odd_constant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.odd_symmetric_sum (Papers/newton_brachistochrone_1697/Radial.lean:178)
+#check @Papers.newton_brachistochrone_1697.odd_symmetric_sum  [OK]
+#print axioms Papers.newton_brachistochrone_1697.odd_symmetric_sum
+'Papers.newton_brachistochrone_1697.odd_symmetric_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.odd_directed_curve (Papers/newton_brachistochrone_1697/Radial.lean:183)
+#check @Papers.newton_brachistochrone_1697.odd_directed_curve  [OK]
+#print axioms Papers.newton_brachistochrone_1697.odd_directed_curve
+'Papers.newton_brachistochrone_1697.odd_directed_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.prescribed_power_curve (Papers/newton_brachistochrone_1697/Radial.lean:191)
+#check @Papers.newton_brachistochrone_1697.prescribed_power_curve  [OK]
+#print axioms Papers.newton_brachistochrone_1697.prescribed_power_curve
+'Papers.newton_brachistochrone_1697.prescribed_power_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.newton_transversal (Papers/newton_brachistochrone_1697/Radial.lean:205)
+#check @Papers.newton_brachistochrone_1697.newton_transversal  [OK]
+#print axioms Papers.newton_brachistochrone_1697.newton_transversal
+'Papers.newton_brachistochrone_1697.newton_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.RealizesSecants (Papers/newton_brachistochrone_1697/Radial.lean:222)
+#check @Papers.newton_brachistochrone_1697.RealizesSecants  [OK]
+#print axioms Papers.newton_brachistochrone_1697.RealizesSecants
+'Papers.newton_brachistochrone_1697.RealizesSecants' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.PositiveRadial.realizes (Papers/newton_brachistochrone_1697/Radial.lean:229)
+#check @Papers.newton_brachistochrone_1697.PositiveRadial.realizes  [OK]
+#print axioms Papers.newton_brachistochrone_1697.PositiveRadial.realizes
+'Papers.newton_brachistochrone_1697.PositiveRadial.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.problemII (Papers/newton_brachistochrone_1697/Radial.lean:238)
+#check @Papers.newton_brachistochrone_1697.problemII  [OK]
+#print axioms Papers.newton_brachistochrone_1697.problemII
+'Papers.newton_brachistochrone_1697.problemII' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.Motion.comparison_nonpos (Papers/newton_brachistochrone_1697/Rigidity.lean:31)
+#check @Papers.newton_brachistochrone_1697.Motion.comparison_nonpos  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.comparison_nonpos
+'Papers.newton_brachistochrone_1697.Motion.comparison_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.Motion.comparison_zero (Papers/newton_brachistochrone_1697/Rigidity.lean:48)
+#check @Papers.newton_brachistochrone_1697.Motion.comparison_zero  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.comparison_zero
+'Papers.newton_brachistochrone_1697.Motion.comparison_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.velocity_rigidity (Papers/newton_brachistochrone_1697/Rigidity.lean:63)
+#check @Papers.newton_brachistochrone_1697.velocity_rigidity  [OK]
+#print axioms Papers.newton_brachistochrone_1697.velocity_rigidity
+'Papers.newton_brachistochrone_1697.velocity_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.eqOn_of_ac_difference (Papers/newton_brachistochrone_1697/Rigidity.lean:84)
+#check @Papers.newton_brachistochrone_1697.eqOn_of_ac_difference  [OK]
+#print axioms Papers.newton_brachistochrone_1697.eqOn_of_ac_difference
+'Papers.newton_brachistochrone_1697.eqOn_of_ac_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.Motion.unique_cycloid (Papers/newton_brachistochrone_1697/Rigidity.lean:95)
+#check @Papers.newton_brachistochrone_1697.Motion.unique_cycloid  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.unique_cycloid
+'Papers.newton_brachistochrone_1697.Motion.unique_cycloid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.Motion.reflect (Papers/newton_brachistochrone_1697/Vertical.lean:33)
+#check @Papers.newton_brachistochrone_1697.Motion.reflect  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.reflect
+'Papers.newton_brachistochrone_1697.Motion.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.originMotion (Papers/newton_brachistochrone_1697/Vertical.lean:41)
+#check @Papers.newton_brachistochrone_1697.originMotion  [OK]
+#print axioms Papers.newton_brachistochrone_1697.originMotion
+'Papers.newton_brachistochrone_1697.originMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.not_motion_of_neg_depth (Papers/newton_brachistochrone_1697/Vertical.lean:46)
+#check @Papers.newton_brachistochrone_1697.not_motion_of_neg_depth  [OK]
+#print axioms Papers.newton_brachistochrone_1697.not_motion_of_neg_depth
+'Papers.newton_brachistochrone_1697.not_motion_of_neg_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN def Papers.newton_brachistochrone_1697.verticalComparison (Papers/newton_brachistochrone_1697/Vertical.lean:53)
+#check @Papers.newton_brachistochrone_1697.verticalComparison  [OK]
+#print axioms Papers.newton_brachistochrone_1697.verticalComparison
+'Papers.newton_brachistochrone_1697.verticalComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.vertical_identity (Papers/newton_brachistochrone_1697/Vertical.lean:57)
+#check @Papers.newton_brachistochrone_1697.vertical_identity  [OK]
+#print axioms Papers.newton_brachistochrone_1697.vertical_identity
+'Papers.newton_brachistochrone_1697.vertical_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.verticalComparison_ac (Papers/newton_brachistochrone_1697/Vertical.lean:71)
+#check @Papers.newton_brachistochrone_1697.verticalComparison_ac  [OK]
+#print axioms Papers.newton_brachistochrone_1697.verticalComparison_ac
+'Papers.newton_brachistochrone_1697.verticalComparison_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.Motion.depth_bound_shift (Papers/newton_brachistochrone_1697/Vertical.lean:87)
+#check @Papers.newton_brachistochrone_1697.Motion.depth_bound_shift  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.depth_bound_shift
+'Papers.newton_brachistochrone_1697.Motion.depth_bound_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.Motion.depth_bound (Papers/newton_brachistochrone_1697/Vertical.lean:108)
+#check @Papers.newton_brachistochrone_1697.Motion.depth_bound  [OK]
+#print axioms Papers.newton_brachistochrone_1697.Motion.depth_bound
+'Papers.newton_brachistochrone_1697.Motion.depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem Papers.newton_brachistochrone_1697.freeFallMotion (Papers/newton_brachistochrone_1697/Vertical.lean:119)
+#check @Papers.newton_brachistochrone_1697.freeFallMotion  [OK]
+#print axioms Papers.newton_brachistochrone_1697.freeFallMotion
+'Papers.newton_brachistochrone_1697.freeFallMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BEGIN theorem MAIN Papers.newton_brachistochrone_1697.vertical_optimal (Papers/newton_brachistochrone_1697/Vertical.lean:136)
+#check @Papers.newton_brachistochrone_1697.vertical_optimal  [OK]
+#print axioms Papers.newton_brachistochrone_1697.vertical_optimal
+'Papers.newton_brachistochrone_1697.vertical_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Axioms used: propext, Classical.choice, Quot.sound
+PASS checked=92 axiom_reports=92 main_results=36 unexpected_axioms=0
+Report SHA256 0e30189db0d4dc8d98f16f8f142831f300260f724f9fe4c750e4cb78a5a6060a
