@@ -1,0 +1,7 @@
+.lake/
+.source/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+audit_log.txt.tmp
