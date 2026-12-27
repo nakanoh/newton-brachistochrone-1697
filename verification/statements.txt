@@ -1,0 +1,475 @@
+def Papers.newton_brachistochrone_1697.angleResidual : ℝ → ℝ → ℝ → ℝ :=
+fun X Y s => X * Real.sin s ^ 2 - Y * (s - Real.sin s * Real.cos s)
+def Papers.newton_brachistochrone_1697.angleSlope : ℝ → ℝ → ℝ → ℝ :=
+fun X Y s => X * Real.cos s - Y * Real.sin s
+Papers.newton_brachistochrone_1697.hasDerivAt_angleResidual : ∀ (X Y s : ℝ),
+  HasDerivAt (Papers.newton_brachistochrone_1697.angleResidual X Y)
+    (2 * Real.sin s * Papers.newton_brachistochrone_1697.angleSlope X Y s) s
+@Papers.newton_brachistochrone_1697.angleSlope_cut : ∀ {X Y : ℝ},
+  0 < X →
+    0 < Y →
+      ∃ c ∈ Set.Ioo 0 (Real.pi / 2),
+        Papers.newton_brachistochrone_1697.angleSlope X Y c = 0 ∧
+          (∀ s ∈ Set.Ioo 0 c, 0 < Papers.newton_brachistochrone_1697.angleSlope X Y s) ∧
+            ∀ s ∈ Set.Ioo c Real.pi, Papers.newton_brachistochrone_1697.angleSlope X Y s < 0
+@Papers.newton_brachistochrone_1697.existsUnique_angle : ∀ {X Y : ℝ},
+  0 < X → 0 < Y → ∃! s, s ∈ Set.Ioo 0 Real.pi ∧ Papers.newton_brachistochrone_1697.angleResidual X Y s = 0
+def Papers.newton_brachistochrone_1697.cycloidPoint : ℝ → ℝ → ℝ × ℝ :=
+fun R s => (2 * R * (s - Real.sin s * Real.cos s), 2 * R * Real.sin s ^ 2)
+Papers.newton_brachistochrone_1697.cycloidPoint_doubleAngle : ∀ (R s : ℝ),
+  Papers.newton_brachistochrone_1697.cycloidPoint R s = (R * (2 * s - Real.sin (2 * s)), R * (1 - Real.cos (2 * s)))
+@Papers.newton_brachistochrone_1697.radius_hits_target : ∀ {X Y s : ℝ},
+  s ∈ Set.Ioo 0 Real.pi →
+    Papers.newton_brachistochrone_1697.angleResidual X Y s = 0 →
+      Papers.newton_brachistochrone_1697.cycloidPoint (Y / (2 * Real.sin s ^ 2)) s = (X, Y)
+@Papers.newton_brachistochrone_1697.newton_similarity : ∀ {X Y R₀ : ℝ},
+  0 < X →
+    0 < Y →
+      0 < R₀ →
+        ∃ s ∈ Set.Ioo 0 Real.pi,
+          Papers.newton_brachistochrone_1697.angleResidual X Y s = 0 ∧
+            have R := Y / (2 * Real.sin s ^ 2);
+            have Q := Papers.newton_brachistochrone_1697.cycloidPoint R₀ s;
+            0 < R ∧
+              Papers.newton_brachistochrone_1697.cycloidPoint R s = (X, Y) ∧
+                Q = (R₀ / R * X, R₀ / R * Y) ∧
+                  (R / R₀ * Q.1, R / R₀ * Q.2) = (X, Y) ∧ √(X ^ 2 + Y ^ 2) / √(Q.1 ^ 2 + Q.2 ^ 2) = R / R₀
+@Papers.newton_brachistochrone_1697.newton_parameters : ∀ {g X Y : ℝ},
+  0 < g →
+    0 < X →
+      0 < Y →
+        ∃ s ∈ Set.Ioo 0 Real.pi,
+          Papers.newton_brachistochrone_1697.angleResidual X Y s = 0 ∧
+            have R := Y / (2 * Real.sin s ^ 2);
+            have a := √(R / g);
+            have T := 2 * a * s;
+            0 < R ∧
+              0 < a ∧ 0 < T ∧ g * a ^ 2 = R ∧ Papers.newton_brachistochrone_1697.cycloidPoint (g * a ^ 2) s = (X, Y)
+@Papers.newton_brachistochrone_1697.exists_parameters : ∀ {g X Y : ℝ},
+  0 < g →
+    0 < X →
+      0 < Y →
+        ∃ a s,
+          0 < a ∧
+            0 < s ∧ s < Real.pi ∧ X = 2 * g * a ^ 2 * (s - Real.sin s * Real.cos s) ∧ Y = 2 * g * a ^ 2 * Real.sin s ^ 2
+def Papers.newton_brachistochrone_1697.comparison : ℝ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun g a e x y t => x t + y t * (Real.cos ((t + e) / (2 * a)) / Real.sin ((t + e) / (2 * a))) - g * a * t
+@Papers.newton_brachistochrone_1697.shift_angle : ∀ {a e l r u : ℝ},
+  0 < a → 0 < l + e → r + e < 2 * a * Real.pi → u ∈ Set.Icc l r → (u + e) / (2 * a) ∈ Set.Ioo 0 Real.pi
+@Papers.newton_brachistochrone_1697.hasDerivAt_shiftCot : ∀ {a e t : ℝ},
+  Real.sin ((t + e) / (2 * a)) ≠ 0 →
+    HasDerivAt (fun z => Real.cos ((z + e) / (2 * a)) / Real.sin ((z + e) / (2 * a)))
+      (-(1 / (2 * a)) / Real.sin ((t + e) / (2 * a)) ^ 2) t
+@Papers.newton_brachistochrone_1697.squares_identity : ∀ {g a S C : ℝ} (dX dY z : ℝ),
+  0 < a →
+    S ≠ 0 →
+      S ^ 2 + C ^ 2 = 1 →
+        -4 * g * a * S ^ 2 * (dX + (dY * (C / S) + z * (-(1 / (2 * a)) / S ^ 2)) - g * a) =
+          (dX - 2 * g * a * S ^ 2) ^ 2 + (dY - 2 * g * a * S * C) ^ 2 + (2 * g * z - dX ^ 2 - dY ^ 2)
+@Papers.newton_brachistochrone_1697.comparison_identity : ∀ {g a e t : ℝ} {x y : ℝ → ℝ},
+  0 < a →
+    DifferentiableAt ℝ x t →
+      DifferentiableAt ℝ y t →
+        Real.sin ((t + e) / (2 * a)) ≠ 0 →
+          -4 * g * a * Real.sin ((t + e) / (2 * a)) ^ 2 *
+              deriv (Papers.newton_brachistochrone_1697.comparison g a e x y) t =
+            (deriv x t - 2 * g * a * Real.sin ((t + e) / (2 * a)) ^ 2) ^ 2 +
+                (deriv y t - 2 * g * a * Real.sin ((t + e) / (2 * a)) * Real.cos ((t + e) / (2 * a))) ^ 2 +
+              (2 * g * y t - deriv x t ^ 2 - deriv y t ^ 2)
+@Papers.newton_brachistochrone_1697.comparison_ac : ∀ {g a e l r : ℝ} {x y : ℝ → ℝ},
+  l ≤ r →
+    AbsolutelyContinuousOnInterval x l r →
+      AbsolutelyContinuousOnInterval y l r →
+        (∀ u ∈ Set.Icc l r, Real.sin ((u + e) / (2 * a)) ≠ 0) →
+          AbsolutelyContinuousOnInterval (Papers.newton_brachistochrone_1697.comparison g a e x y) l r
+@Papers.newton_brachistochrone_1697.Motion.ae_comparison_identity : ∀ {g a e D X Y l r : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X Y x y →
+    0 < a →
+      0 ≤ l →
+        r ≤ D →
+          (∀ u ∈ Set.Icc l r, Real.sin ((u + e) / (2 * a)) ≠ 0) →
+            ∀ᵐ (u : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc l r),
+              have θ := (u + e) / (2 * a);
+              have slack := 2 * g * y u - deriv x u ^ 2 - deriv y u ^ 2;
+              have defect :=
+                (deriv x u - 2 * g * a * Real.sin θ ^ 2) ^ 2 + (deriv y u - 2 * g * a * Real.sin θ * Real.cos θ) ^ 2 +
+                  slack;
+              -4 * g * a * Real.sin θ ^ 2 * deriv (Papers.newton_brachistochrone_1697.comparison g a e x y) u = defect ∧
+                0 ≤ defect
+@Papers.newton_brachistochrone_1697.Motion.comparison_le : ∀ {g a e D X Y l r : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X Y x y →
+    0 < g →
+      0 < a →
+        0 ≤ l →
+          l ≤ r →
+            r ≤ D →
+              0 < l + e →
+                r + e < 2 * a * Real.pi →
+                  Papers.newton_brachistochrone_1697.comparison g a e x y r ≤
+                    Papers.newton_brachistochrone_1697.comparison g a e x y l
+@Papers.newton_brachistochrone_1697.Motion.comparison_end : ∀ {g a e D X Y s : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X Y x y →
+    0 < a →
+      0 < s →
+        s < Real.pi →
+          X = 2 * g * a ^ 2 * (s - Real.sin s * Real.cos s) →
+            Y = 2 * g * a ^ 2 * Real.sin s ^ 2 →
+              D + e = 2 * a * s → Papers.newton_brachistochrone_1697.comparison g a e x y D = g * a * (2 * a * s - D)
+@Papers.newton_brachistochrone_1697.Motion.time_lower_bound : ∀ {g a D X Y s : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X Y x y →
+    0 < g →
+      0 < a →
+        0 < s →
+          s < Real.pi →
+            X = 2 * g * a ^ 2 * (s - Real.sin s * Real.cos s) → Y = 2 * g * a ^ 2 * Real.sin s ^ 2 → 2 * a * s ≤ D
+@Papers.newton_brachistochrone_1697.Motion.level_lower_bound : ∀ {g a D X : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X 0 x y →
+    0 < g → 0 < a → X = 2 * g * a ^ 2 * Real.pi → 2 * a * Real.pi ≤ D
+def Papers.newton_brachistochrone_1697.cycloidX : ℝ → ℝ → ℝ → ℝ :=
+fun g a t => 2 * g * a ^ 2 * (t / (2 * a) - Real.sin (t / (2 * a)) * Real.cos (t / (2 * a)))
+def Papers.newton_brachistochrone_1697.cycloidY : ℝ → ℝ → ℝ → ℝ :=
+fun g a t => 2 * g * a ^ 2 * Real.sin (t / (2 * a)) ^ 2
+@Papers.newton_brachistochrone_1697.hasDerivAt_cycloidX : ∀ {g a : ℝ},
+  0 < a →
+    ∀ (t : ℝ), HasDerivAt (Papers.newton_brachistochrone_1697.cycloidX g a) (2 * g * a * Real.sin (t / (2 * a)) ^ 2) t
+@Papers.newton_brachistochrone_1697.hasDerivAt_cycloidY : ∀ {g a : ℝ},
+  0 < a →
+    ∀ (t : ℝ),
+      HasDerivAt (Papers.newton_brachistochrone_1697.cycloidY g a)
+        (2 * g * a * Real.sin (t / (2 * a)) * Real.cos (t / (2 * a))) t
+@Papers.newton_brachistochrone_1697.cycloid_at_rest : ∀ {g a : ℝ},
+  0 < a →
+    deriv (Papers.newton_brachistochrone_1697.cycloidX g a) 0 = 0 ∧
+      deriv (Papers.newton_brachistochrone_1697.cycloidY g a) 0 = 0
+@Papers.newton_brachistochrone_1697.cycloid_energy : ∀ {g a : ℝ},
+  0 < a →
+    ∀ (t : ℝ),
+      deriv (Papers.newton_brachistochrone_1697.cycloidX g a) t ^ 2 +
+          deriv (Papers.newton_brachistochrone_1697.cycloidY g a) t ^ 2 =
+        2 * g * Papers.newton_brachistochrone_1697.cycloidY g a t
+Papers.newton_brachistochrone_1697.cycloid_ac : ∀ (g a D : ℝ),
+  AbsolutelyContinuousOnInterval (Papers.newton_brachistochrone_1697.cycloidX g a) 0 D ∧
+    AbsolutelyContinuousOnInterval (Papers.newton_brachistochrone_1697.cycloidY g a) 0 D
+@Papers.newton_brachistochrone_1697.cycloid_endpoint : ∀ {g a : ℝ},
+  0 < a →
+    ∀ (s : ℝ),
+      (Papers.newton_brachistochrone_1697.cycloidX g a (2 * a * s),
+          Papers.newton_brachistochrone_1697.cycloidY g a (2 * a * s)) =
+        Papers.newton_brachistochrone_1697.cycloidPoint (g * a ^ 2) s
+@Papers.newton_brachistochrone_1697.cycloidMotion : ∀ {g a s : ℝ},
+  0 < g →
+    0 < a →
+      0 < s →
+        Papers.newton_brachistochrone_1697.Motion g (2 * a * s) (2 * g * a ^ 2 * (s - Real.sin s * Real.cos s))
+          (2 * g * a ^ 2 * Real.sin s ^ 2) (Papers.newton_brachistochrone_1697.cycloidX g a)
+          (Papers.newton_brachistochrone_1697.cycloidY g a)
+def Papers.newton_brachistochrone_1697.Fastest : ℝ → ℝ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun g X Y T x y =>
+  Papers.newton_brachistochrone_1697.Motion g T X Y x y ∧
+    ∀ {D : ℝ} {u v : ℝ → ℝ}, Papers.newton_brachistochrone_1697.Motion g D X Y u v → T ≤ D
+def Papers.newton_brachistochrone_1697.UniqueFastest : ℝ → ℝ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun g X Y T x y =>
+  Papers.newton_brachistochrone_1697.Fastest g X Y T x y ∧
+    ∀ {u v : ℝ → ℝ},
+      Papers.newton_brachistochrone_1697.Motion g T X Y u v → Set.EqOn u x (Set.Icc 0 T) ∧ Set.EqOn v y (Set.Icc 0 T)
+@Papers.newton_brachistochrone_1697.cycloid_optimal : ∀ {g X Y a s : ℝ},
+  0 < g →
+    0 < a →
+      0 < s →
+        s < Real.pi →
+          X = 2 * g * a ^ 2 * (s - Real.sin s * Real.cos s) →
+            Y = 2 * g * a ^ 2 * Real.sin s ^ 2 →
+              Papers.newton_brachistochrone_1697.UniqueFastest g X Y (2 * a * s)
+                (Papers.newton_brachistochrone_1697.cycloidX g a) (Papers.newton_brachistochrone_1697.cycloidY g a)
+@Papers.newton_brachistochrone_1697.problemI : ∀ {g X Y : ℝ},
+  0 < g →
+    0 < X →
+      0 < Y →
+        ∃! s,
+          s ∈ Set.Ioo 0 Real.pi ∧
+            Papers.newton_brachistochrone_1697.angleResidual X Y s = 0 ∧
+              have R := Y / (2 * Real.sin s ^ 2);
+              have a := √(R / g);
+              have T := 2 * a * s;
+              0 < R ∧
+                0 < a ∧
+                  0 < T ∧
+                    g * a ^ 2 = R ∧
+                      Papers.newton_brachistochrone_1697.UniqueFastest g X Y T
+                        (Papers.newton_brachistochrone_1697.cycloidX g a)
+                        (Papers.newton_brachistochrone_1697.cycloidY g a)
+@Papers.newton_brachistochrone_1697.Fastest.reflect : ∀ {g X Y T : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Fastest g X Y T x y → Papers.newton_brachistochrone_1697.Fastest g (-X) Y T (-x) y
+@Papers.newton_brachistochrone_1697.UniqueFastest.reflect : ∀ {g X Y T : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.UniqueFastest g X Y T x y →
+    Papers.newton_brachistochrone_1697.UniqueFastest g (-X) Y T (-x) y
+@Papers.newton_brachistochrone_1697.problemI_left : ∀ {g X Y : ℝ},
+  0 < g →
+    X < 0 →
+      0 < Y →
+        ∃ a s,
+          0 < a ∧
+            s ∈ Set.Ioo 0 Real.pi ∧
+              Papers.newton_brachistochrone_1697.UniqueFastest g X Y (2 * a * s)
+                (-Papers.newton_brachistochrone_1697.cycloidX g a) (Papers.newton_brachistochrone_1697.cycloidY g a)
+@Papers.newton_brachistochrone_1697.level_optimal : ∀ {g X : ℝ},
+  0 < g →
+    0 < X →
+      have R := X / (2 * Real.pi);
+      have a := √(R / g);
+      0 < R ∧
+        0 < a ∧
+          g * a ^ 2 = R ∧
+            Papers.newton_brachistochrone_1697.Fastest g X 0 (2 * a * Real.pi)
+              (Papers.newton_brachistochrone_1697.cycloidX g a) (Papers.newton_brachistochrone_1697.cycloidY g a)
+Papers.newton_brachistochrone_1697.origin_optimal : ∀ (g : ℝ),
+  Papers.newton_brachistochrone_1697.Fastest g 0 0 0 (fun x => 0) fun x => 0
+@Papers.newton_brachistochrone_1697.has_fastest_iff : ∀ {g : ℝ},
+  0 < g → ∀ (X Y : ℝ), (∃ T x y, Papers.newton_brachistochrone_1697.Fastest g X Y T x y) ↔ 0 ≤ Y
+structure Papers.newton_brachistochrone_1697.Motion (g D X Y : ℝ) (x y : ℝ → ℝ) : Prop
+number of parameters: 6
+fields:
+  Papers.newton_brachistochrone_1697.Motion.duration : 0 ≤ D
+  Papers.newton_brachistochrone_1697.Motion.acX : AbsolutelyContinuousOnInterval x 0 D
+  Papers.newton_brachistochrone_1697.Motion.acY : AbsolutelyContinuousOnInterval y 0 D
+  Papers.newton_brachistochrone_1697.Motion.startX : x 0 = 0
+  Papers.newton_brachistochrone_1697.Motion.startY : y 0 = 0
+  Papers.newton_brachistochrone_1697.Motion.endX : x D = X
+  Papers.newton_brachistochrone_1697.Motion.endY : y D = Y
+  Papers.newton_brachistochrone_1697.Motion.depth : ∀ t ∈ Set.Icc 0 D, 0 ≤ y t
+  Papers.newton_brachistochrone_1697.Motion.speed : ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 D),
+      deriv x t ^ 2 + deriv y t ^ 2 ≤ 2 * g * y t
+constructor:
+  Papers.newton_brachistochrone_1697.Motion.mk {g D X Y : ℝ} {x y : ℝ → ℝ} (duration : 0 ≤ D)
+    (acX : AbsolutelyContinuousOnInterval x 0 D) (acY : AbsolutelyContinuousOnInterval y 0 D) (startX : x 0 = 0)
+    (startY : y 0 = 0) (endX : x D = X) (endY : y D = Y) (depth : ∀ t ∈ Set.Icc 0 D, 0 ≤ y t)
+    (speed : ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 D), deriv x t ^ 2 + deriv y t ^ 2 ≤ 2 * g * y t) :
+    Papers.newton_brachistochrone_1697.Motion g D X Y x y
+@Papers.newton_brachistochrone_1697.ac_nonincreasing : ∀ {f : ℝ → ℝ} {l r : ℝ},
+  l ≤ r →
+    AbsolutelyContinuousOnInterval f l r →
+      (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc l r), deriv f t ≤ 0) → f r ≤ f l
+@Papers.newton_brachistochrone_1697.newton_power_sum : ∀ {A : Type u_1} [inst : CommRing A] {ι : Type u_2}
+  [inst_1 : Fintype ι] (x : ι → A) (k : ℕ),
+  0 < k →
+    ∑ i, x i ^ k =
+      (-1) ^ (k + 1) * ↑k * (MvPolynomial.eval x) (MvPolynomial.esymm ι A k) -
+        ∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+          (-1) ^ a.1 * (MvPolynomial.eval x) (MvPolynomial.esymm ι A a.1) * ∑ i, x i ^ a.2
+@Papers.newton_brachistochrone_1697.quadratic_factor : ∀ {A : Type u_1} [inst : CommRing A] (u v z : A),
+  z ^ 2 + -(u + v) * z + u * v = (z - u) * (z - v)
+@Papers.newton_brachistochrone_1697.quadratic_root_iff : ∀ {A : Type u_1} [inst : CommRing A] [IsDomain A] (u v z : A),
+  z ^ 2 + -(u + v) * z + u * v = 0 ↔ z = u ∨ z = v
+@Papers.newton_brachistochrone_1697.quadratic_roots : ∀ {A : Type u_1} [inst : CommRing A] (u v : A) {q r : A},
+  q = -(u + v) → r = u * v → u ^ 2 + q * u + r = 0 ∧ v ^ 2 + q * v + r = 0
+@Papers.newton_brachistochrone_1697.quadratic_recurrence : ∀ {A : Type u_1} [inst : CommRing A] (u v : A) {q r : A},
+  q = -(u + v) →
+    r = u * v → ∀ (n : ℕ), u ^ (n + 2) + v ^ (n + 2) = -q * (u ^ (n + 1) + v ^ (n + 1)) - r * (u ^ n + v ^ n)
+@Papers.newton_brachistochrone_1697.quadratic_power_sums : ∀ {A : Type u_1} [inst : CommRing A] (u v : A) {q r : A},
+  q = -(u + v) →
+    r = u * v →
+      u ^ 0 + v ^ 0 = 2 ∧
+        u + v = -q ∧
+          u ^ 2 + v ^ 2 = q ^ 2 - 2 * r ∧
+            u ^ 3 + v ^ 3 = -q ^ 3 + 3 * q * r ∧ u ^ 4 + v ^ 4 = q ^ 4 - 4 * q ^ 2 * r + 2 * r ^ 2
+@Papers.newton_brachistochrone_1697.quadratic_cubic_constant_iff : ∀ {A : Type u_1} [inst : CommRing A] {ι : Type u_2}
+  (u v q r : ι → A),
+  (∀ (i : ι), q i = -(u i + v i)) →
+    (∀ (i : ι), r i = u i * v i) →
+      ∀ (c : A), (∀ (i : ι), u i ^ 3 + v i ^ 3 = c) ↔ ∀ (i : ι), q i ^ 3 - 3 * q i * r i = -c
+@Papers.newton_brachistochrone_1697.cubic_factor : ∀ {A : Type u_1} [inst : CommRing A] (u v w z : A),
+  z ^ 3 + -(u + v + w) * z ^ 2 + (u * v + u * w + v * w) * z + -(u * v * w) = (z - u) * (z - v) * (z - w)
+@Papers.newton_brachistochrone_1697.cubic_root_iff : ∀ {A : Type u_1} [inst : CommRing A] [IsDomain A] (u v w z : A),
+  z ^ 3 + -(u + v + w) * z ^ 2 + (u * v + u * w + v * w) * z + -(u * v * w) = 0 ↔ z = u ∨ z = v ∨ z = w
+@Papers.newton_brachistochrone_1697.cubic_recurrence : ∀ {A : Type u_1} [inst : CommRing A] (u v w : A) {q r s : A},
+  q = -(u + v + w) →
+    r = u * v + u * w + v * w →
+      s = -(u * v * w) →
+        ∀ (n : ℕ),
+          u ^ (n + 3) + v ^ (n + 3) + w ^ (n + 3) =
+            -q * (u ^ (n + 2) + v ^ (n + 2) + w ^ (n + 2)) - r * (u ^ (n + 1) + v ^ (n + 1) + w ^ (n + 1)) -
+              s * (u ^ n + v ^ n + w ^ n)
+@Papers.newton_brachistochrone_1697.cubic_power_sums : ∀ {A : Type u_1} [inst : CommRing A] (u v w : A) {q r s : A},
+  q = -(u + v + w) →
+    r = u * v + u * w + v * w →
+      s = -(u * v * w) →
+        u * v * w = -s ∧
+          u ^ 0 + v ^ 0 + w ^ 0 = 3 ∧
+            u + v + w = -q ∧ u ^ 2 + v ^ 2 + w ^ 2 = q ^ 2 - 2 * r ∧ u ^ 3 + v ^ 3 + w ^ 3 = -q ^ 3 + 3 * q * r - 3 * s
+def Papers.newton_brachistochrone_1697.radialPoint : (Circle → ℝ) → Circle → ℂ :=
+fun r w => ↑(r w) * ↑w
+def Papers.newton_brachistochrone_1697.PositiveRadial : (Circle → ℝ) → Prop :=
+fun r => Continuous r ∧ ∀ (w : Circle), 0 < r w
+Papers.newton_brachistochrone_1697.line_norm : ∀ (t : ℝ) (w : Circle), ‖↑t * ↑w‖ = |t|
+@Papers.newton_brachistochrone_1697.PositiveRadial.norm_point : ∀ {r : Circle → ℝ},
+  Papers.newton_brachistochrone_1697.PositiveRadial r →
+    ∀ (w : Circle), ‖Papers.newton_brachistochrone_1697.radialPoint r w‖ = r w
+@Papers.newton_brachistochrone_1697.PositiveRadial.closedEmbedding : ∀ {r : Circle → ℝ},
+  Papers.newton_brachistochrone_1697.PositiveRadial r →
+    Topology.IsClosedEmbedding (Papers.newton_brachistochrone_1697.radialPoint r)
+@Papers.newton_brachistochrone_1697.PositiveRadial.intersections : ∀ {r : Circle → ℝ},
+  Papers.newton_brachistochrone_1697.PositiveRadial r →
+    ∀ (w : Circle) (t : ℝ),
+      ↑t * ↑w ∈ Set.range (Papers.newton_brachistochrone_1697.radialPoint r) ↔ t = r w ∨ t = -r (-w)
+@Papers.newton_brachistochrone_1697.PositiveRadial.secant : ∀ {r : Circle → ℝ},
+  Papers.newton_brachistochrone_1697.PositiveRadial r →
+    ∀ (w : Circle),
+      have u := r w;
+      have v := -r (-w);
+      have q := -(u + v);
+      have p := u * v;
+      0 < u ∧
+        v < 0 ∧
+          u ≠ v ∧
+            (u ^ 2 + q * u + p = 0 ∧ v ^ 2 + q * v + p = 0) ∧
+              ∀ (t : ℝ), ↑t * ↑w ∈ Set.range (Papers.newton_brachistochrone_1697.radialPoint r) ↔ t ^ 2 + q * t + p = 0
+def Papers.newton_brachistochrone_1697.projectedRadius : ℕ → ℝ → ℝ → Circle → ℝ :=
+fun k c b w => (c / 2 + b * (↑w).re) ^ (↑k)⁻¹
+@Papers.newton_brachistochrone_1697.projection_pos : ∀ {c b : ℝ},
+  0 < b → b < c / 2 → ∀ (w : Circle), 0 < c / 2 + b * (↑w).re
+@Papers.newton_brachistochrone_1697.projectedRadius_positive : ∀ {c b : ℝ} (k : ℕ),
+  0 < b →
+    b < c / 2 →
+      Papers.newton_brachistochrone_1697.PositiveRadial (Papers.newton_brachistochrone_1697.projectedRadius k c b)
+@Papers.newton_brachistochrone_1697.projectedRadius_pow : ∀ {c b : ℝ} {k : ℕ},
+  0 < k →
+    0 < b →
+      b < c / 2 → ∀ (w : Circle), Papers.newton_brachistochrone_1697.projectedRadius k c b w ^ k = c / 2 + b * (↑w).re
+@Papers.newton_brachistochrone_1697.projectedRadius_asymmetric : ∀ {c b : ℝ} {k : ℕ},
+  0 < k →
+    0 < b →
+      b < c / 2 →
+        Papers.newton_brachistochrone_1697.projectedRadius k c b 1 ≠
+          Papers.newton_brachistochrone_1697.projectedRadius k c b (-1)
+@Papers.newton_brachistochrone_1697.projectedRadius_complement : ∀ {c b : ℝ} {k : ℕ},
+  0 < k →
+    0 < b →
+      b < c / 2 →
+        ∀ (w : Circle),
+          Papers.newton_brachistochrone_1697.projectedRadius k c b w ^ k +
+              Papers.newton_brachistochrone_1697.projectedRadius k c b (-w) ^ k =
+            c
+@Papers.newton_brachistochrone_1697.even_directed_curve : ∀ {c b : ℝ} {k : ℕ},
+  0 < k →
+    Even k →
+      0 < b →
+        b < c / 2 →
+          have ρ := Papers.newton_brachistochrone_1697.projectedRadius k c b;
+          Papers.newton_brachistochrone_1697.PositiveRadial ρ ∧ ∀ (w : Circle), ρ w ^ k + (-ρ (-w)) ^ k = c
+@Papers.newton_brachistochrone_1697.unsigned_curve : ∀ {c b : ℝ} {k : ℕ},
+  0 < k →
+    0 < b →
+      b < c / 2 →
+        have ρ := Papers.newton_brachistochrone_1697.projectedRadius k c b;
+        Papers.newton_brachistochrone_1697.PositiveRadial ρ ∧ ∀ (w : Circle), |ρ w| ^ k + |(-ρ (-w))| ^ k = c
+@Papers.newton_brachistochrone_1697.odd_constant_zero : ∀ {r : Circle → ℝ} {c : ℝ} {k : ℕ},
+  Odd k → (∀ (w : Circle), r w ^ k + (-r (-w)) ^ k = c) → c = 0
+@Papers.newton_brachistochrone_1697.odd_symmetric_sum : ∀ {r : Circle → ℝ} {k : ℕ},
+  Odd k → (∀ (w : Circle), r w = r (-w)) → ∀ (w : Circle), r w ^ k + (-r (-w)) ^ k = 0
+@Papers.newton_brachistochrone_1697.odd_directed_curve : ∀ {k : ℕ},
+  Odd k →
+    ∃ ρ,
+      Papers.newton_brachistochrone_1697.PositiveRadial ρ ∧
+        (∀ (w : Circle), ρ w = ρ (-w)) ∧ ∀ (w : Circle), ρ w ^ k + (-ρ (-w)) ^ k = 0
+@Papers.newton_brachistochrone_1697.prescribed_power_curve : ∀ {c : ℝ} {k : ℕ},
+  0 < k →
+    0 < c →
+      ∃ ρ,
+        Papers.newton_brachistochrone_1697.PositiveRadial ρ ∧
+          ρ 1 ≠ ρ (-1) ∧
+            (∀ (w : Circle), |ρ w| ^ k + |(-ρ (-w))| ^ k = c) ∧ (Even k → ∀ (w : Circle), ρ w ^ k + (-ρ (-w)) ^ k = c)
+Papers.newton_brachistochrone_1697.newton_transversal : ∀ (w : Circle),
+  have z := ↑w;
+  (z.re ≠ 0 ∧ ∃ t, (↑t * z).re = 1 ∧ (↑t * z).im = z.im / z.re) ∨
+    z.im ≠ 0 ∧ ∃ t, (↑t * z).im = 1 ∧ (↑t * z).re = z.re / z.im
+def Papers.newton_brachistochrone_1697.RealizesSecants : (Circle → ℝ) → (ℝ → ℝ → Prop) → Prop :=
+fun r P =>
+  Papers.newton_brachistochrone_1697.PositiveRadial r ∧
+    Topology.IsClosedEmbedding (Papers.newton_brachistochrone_1697.radialPoint r) ∧
+      ∀ (w : Circle),
+        ∃ u v q p,
+          0 < u ∧
+            v < 0 ∧
+              q = -(u + v) ∧
+                p = u * v ∧
+                  (∀ (t : ℝ), ↑t * ↑w ∈ Set.range (Papers.newton_brachistochrone_1697.radialPoint r) ↔ t = u ∨ t = v) ∧
+                    (∀ (t : ℝ), t ^ 2 + q * t + p = 0 ↔ t = u ∨ t = v) ∧ P u v
+@Papers.newton_brachistochrone_1697.PositiveRadial.realizes : ∀ {r : Circle → ℝ},
+  Papers.newton_brachistochrone_1697.PositiveRadial r →
+    ∀ {P : ℝ → ℝ → Prop}, (∀ (w : Circle), P (r w) (-r (-w))) → Papers.newton_brachistochrone_1697.RealizesSecants r P
+@Papers.newton_brachistochrone_1697.problemII : ∀ {c : ℝ} {k : ℕ},
+  0 < k →
+    0 < c →
+      (∃ ρ,
+          ρ 1 ≠ ρ (-1) ∧
+            Papers.newton_brachistochrone_1697.RealizesSecants ρ fun u v =>
+              |u| ^ k + |v| ^ k = c ∧ (Even k → u ^ k + v ^ k = c)) ∧
+        (Odd k →
+          ∃ σ,
+            (∀ (w : Circle), σ w = σ (-w)) ∧
+              Papers.newton_brachistochrone_1697.RealizesSecants σ fun u v => u ^ k + v ^ k = 0)
+@Papers.newton_brachistochrone_1697.Motion.comparison_nonpos : ∀ {g a t D X Y : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X Y x y →
+    0 < g → 0 < a → 0 < t → t ≤ D → t < 2 * a * Real.pi → Papers.newton_brachistochrone_1697.comparison g a 0 x y t ≤ 0
+@Papers.newton_brachistochrone_1697.Motion.comparison_zero : ∀ {g a X Y s : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g (2 * a * s) X Y x y →
+    0 < g →
+      0 < a →
+        0 < s →
+          s < Real.pi →
+            X = 2 * g * a ^ 2 * (s - Real.sin s * Real.cos s) →
+              Y = 2 * g * a ^ 2 * Real.sin s ^ 2 →
+                Set.EqOn (Papers.newton_brachistochrone_1697.comparison g a 0 x y) (fun x => 0) (Set.Ioo 0 (2 * a * s))
+@Papers.newton_brachistochrone_1697.velocity_rigidity : ∀ {g a t : ℝ} {x y : ℝ → ℝ},
+  0 < a →
+    0 < t →
+      t < 2 * a * Real.pi →
+        DifferentiableAt ℝ x t →
+          DifferentiableAt ℝ y t →
+            deriv x t ^ 2 + deriv y t ^ 2 ≤ 2 * g * y t →
+              HasDerivAt (Papers.newton_brachistochrone_1697.comparison g a 0 x y) 0 t →
+                HasDerivAt (x - Papers.newton_brachistochrone_1697.cycloidX g a) 0 t ∧
+                  HasDerivAt (y - Papers.newton_brachistochrone_1697.cycloidY g a) 0 t
+@Papers.newton_brachistochrone_1697.eqOn_of_ac_difference : ∀ {D : ℝ} {x y : ℝ → ℝ},
+  AbsolutelyContinuousOnInterval x 0 D →
+    AbsolutelyContinuousOnInterval y 0 D →
+      x 0 = y 0 → (∀ᵐ (u : ℝ), u ∈ Set.uIcc 0 D → HasDerivAt (x - y) 0 u) → Set.EqOn x y (Set.Icc 0 D)
+@Papers.newton_brachistochrone_1697.Motion.unique_cycloid : ∀ {g a X Y s : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g (2 * a * s) X Y x y →
+    0 < g →
+      0 < a →
+        0 < s →
+          s < Real.pi →
+            X = 2 * g * a ^ 2 * (s - Real.sin s * Real.cos s) →
+              Y = 2 * g * a ^ 2 * Real.sin s ^ 2 →
+                Set.EqOn x (Papers.newton_brachistochrone_1697.cycloidX g a) (Set.Icc 0 (2 * a * s)) ∧
+                  Set.EqOn y (Papers.newton_brachistochrone_1697.cycloidY g a) (Set.Icc 0 (2 * a * s))
+@Papers.newton_brachistochrone_1697.Motion.reflect : ∀ {g D X Y : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X Y x y → Papers.newton_brachistochrone_1697.Motion g D (-X) Y (-x) y
+Papers.newton_brachistochrone_1697.originMotion : ∀ (g : ℝ),
+  Papers.newton_brachistochrone_1697.Motion g 0 0 0 (fun x => 0) fun x => 0
+@Papers.newton_brachistochrone_1697.not_motion_of_neg_depth : ∀ {g D X Y : ℝ} {x y : ℝ → ℝ},
+  Y < 0 → ¬Papers.newton_brachistochrone_1697.Motion g D X Y x y
+def Papers.newton_brachistochrone_1697.verticalComparison : ℝ → ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun g e y t => y t / (t + e) - g * t / 2
+@Papers.newton_brachistochrone_1697.vertical_identity : ∀ {g : ℝ} {y : ℝ → ℝ} {e t : ℝ} (dx : ℝ),
+  DifferentiableAt ℝ y t →
+    0 < t + e →
+      -2 * g * (t + e) ^ 2 * deriv (Papers.newton_brachistochrone_1697.verticalComparison g e y) t =
+        dx ^ 2 + (deriv y t - g * (t + e)) ^ 2 + (2 * g * y t - dx ^ 2 - deriv y t ^ 2)
+@Papers.newton_brachistochrone_1697.verticalComparison_ac : ∀ {g D : ℝ} {y : ℝ → ℝ} {e : ℝ},
+  0 ≤ D →
+    0 < e →
+      AbsolutelyContinuousOnInterval y 0 D →
+        AbsolutelyContinuousOnInterval (Papers.newton_brachistochrone_1697.verticalComparison g e y) 0 D
+@Papers.newton_brachistochrone_1697.Motion.depth_bound_shift : ∀ {g D X Y : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X Y x y → 0 < g → ∀ {e : ℝ}, 0 < e → Y ≤ g * D / 2 * (D + e)
+@Papers.newton_brachistochrone_1697.Motion.depth_bound : ∀ {g D X Y : ℝ} {x y : ℝ → ℝ},
+  Papers.newton_brachistochrone_1697.Motion g D X Y x y → 0 < g → Y ≤ g * D ^ 2 / 2
+@Papers.newton_brachistochrone_1697.freeFallMotion : ∀ {g D : ℝ},
+  0 < g → 0 ≤ D → Papers.newton_brachistochrone_1697.Motion g D 0 (g * D ^ 2 / 2) (fun x => 0) fun t => g * t ^ 2 / 2
+@Papers.newton_brachistochrone_1697.vertical_optimal : ∀ {g Y : ℝ},
+  0 < g →
+    0 < Y →
+      (Papers.newton_brachistochrone_1697.Motion g (√(2 * Y / g)) 0 Y (fun x => 0) fun t => g * t ^ 2 / 2) ∧
+        ∀ {D : ℝ} {x y : ℝ → ℝ}, Papers.newton_brachistochrone_1697.Motion g D 0 Y x y → √(2 * Y / g) ≤ D
